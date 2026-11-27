@@ -1,0 +1,11 @@
+[project]
+name = "aicup2026-go-player-identification"
+version = "1.0.0"
+description = "AI CUP 2026 Go: player identification (TEAM_11488)"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["aicup_go*", "train*", "inference*", "external*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

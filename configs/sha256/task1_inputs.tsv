@@ -1,0 +1,108 @@
+path_under_AICUP_GO_ROOT	bytes	sha256	kind	restricted	step
+data/proc/meta.npz	43513924	55a72b4ad7ad5aa4d6de24483ab3720caf1f81c58db1d9aa2cd4a7b27a63c6e1	ours, derived from official data	no	S1-S2
+data/proc/moves.npy	443788144	19b25f1fd204f735eaa682ab29f2dcb6faa2defba990ef589e7cd5d45ea62083	ours, derived from official data	no	S1-S2
+data/proc/offs.npy	8000136	87df63a9671e390336d3c39d61570db1f75d5753999458790a71b5eba17606cb	ours, derived from official data	no	S1-S2
+data/proc/test.pkl	52934183	6600800852cd775ba473898403f7ce94d8a501316a16fd2f01e2bec593a7fd69	ours, derived from official data	no	S1-S2
+data/proc/val.pkl	7843721	8339b69bf2ebde371b1b861000c55730b51886fa877f7bc16271678bb705d2f9	ours, derived from official data	no	S1-S2
+runs/HSL3/extra_train.npz	1553259292	778aa6659c7f8e7f0ec0a86bdf021793658abd1ebe5ba1778a04417a45fc23bb	ours, derived from official data	no	S5
+runs/HSL3/extra_test.npz	176971491	f1db04697357861bfeb4881632600b86a1f36e2b6a562be7e1bcbc206f0120c7	ours, derived from official data	no	S5
+runs/HSL3/cache/lz_opp.npy	1610000128	d8f7a3de93cb1694a99550c0494e0df38f5ffed98ec023ad8b2b7b87820ed63b	ours, derived from the team HF LZ35 features	yes (team only)	S6
+runs/HSL3/cache/lz_own.npy	1610000128	fe20680a2670356d06c75c3ac5f0c34fb549962b2ad6ab65e24306675cb18ef5	ours, derived from the team HF LZ35 features	yes (team only)	S6
+runs/HSL3/cache/lz_stats.npz	55476	b8ba21ebc84c4ef6926fa5dda81a72fc014dcc8e8d5e076f39fa3837d842faf5	ours, derived from the team HF LZ35 features	yes (team only)	S6
+runs/HSL3/cache/lzt_opp.npy	183862128	ea3f89ffda306b6f0b4fcd07a2b8d18dd5961b93d94c5b8d2cecbaf86bf3c85f	ours, derived from the team HF LZ35 features	yes (team only)	S6
+runs/HSL3/cache/lzt_own.npy	183862128	11bd3df2e630c9e76790e529fb87bfdec6ebb8ae6376a7e64e1d82b0f3f08cc8	ours, derived from the team HF LZ35 features	yes (team only)	S6
+runs/HSL3/cache/nh_opp_g.npy	8000128	ffcae47455758e16b2a9085b0e752f14c21f7dc1b034d470201e694c2d19c520	ours, derived from official data	no	S6
+runs/HSL3/cache/nh_opp_off.npy	8000136	ad32632214e461b5b0d8b32cd08b62555535522991fc68516954d1b7edee78c5	ours, derived from official data	no	S6
+runs/HSL3/cache/nh_opp_t.npy	221904108	fcdf74ddc06ff93b05beb62725c491151d0cf5b4a0731372d2cb3a370d884a68	ours, derived from official data	no	S6
+runs/HSL3/cache/nh_own_g.npy	8000128	ffcae47455758e16b2a9085b0e752f14c21f7dc1b034d470201e694c2d19c520	ours, derived from official data	no	S6
+runs/HSL3/cache/nh_own_off.npy	8000136	4884493b1fe52650f7a062f9d6686a3b9bcfe815ea177d5adcd1000670816738	ours, derived from official data	no	S6
+runs/HSL3/cache/nh_own_t.npy	221884164	12c7d7cac56d22fb3b2b9795938396f1f878aff097c5d3271a92a723538a4bb4	ours, derived from official data	no	S6
+runs/HSL3/cache/shard0_g.npy	1090560	6f0a65385bb54a3380d68abf3346a272f9e21b9ced923515f8edeb1bf9e1dc9b	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard0_off.npy	2181000	dd0580a9b4b9568815a774dc2a0ca5076c6e315ad78127711be13ba0fb9775a9	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard0_t.npy	60619578	bfa298ee878687c3c5dfdab3a4797a9953e04fd98030e2a4acb8139d6e6068d6	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard0_x.npy	1818583628	9ff99833e96822073de0585a8007ab5130a7c746848d1b5d373bfd774d3e7559	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard1_g.npy	1010176	1cba3c831556e7b84541e404893a9c7e94e350f3556130af6f1e2d4c8e22e6ba	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard1_off.npy	2020232	3dba62df9c24fbcd223ec3bece97986fbf66a677372f7fc775a23c43a5285b54	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard1_t.npy	56049510	451b95394555714e78acc320981c92676ea3bf00eb281a5ff56671a5594ba2b5	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard1_x.npy	1681481588	99a13e988a0c7de38f7d37f29c0d24d10f4aba3c246789971af41144a87f5009	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard2_g.npy	1010112	d005281534ed505ace5ad644eaf42da0daffd755c0a42fbf94874d9d8c2105d2	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard2_off.npy	2020104	5c552782d34c77c6ccb67fa43396fd87c2137dac97138e5e124e13df90bbcf9a	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard2_t.npy	56022998	32fb8d2ef3a30cdb6cac9ad4a42eb5fba5768a47216b2125bbfa33a48174c20d	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard2_x.npy	1680686228	c42984121a95fb1f9cb1f40b17910a2afe77cfa1a96698594ba100947ed641a0	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard3_g.npy	1010048	3323ba4a8be34c8e2d3a29e6afc44091e170ccb70655303398ba2dfd3d52ae9c	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard3_off.npy	2019976	e75adb37219b52472f3f926bece79833e71051fede3d88eef6917263d1635e88	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard3_t.npy	56013728	8887dd03cdbde08b0cd9529681863de4550bfda11112009879c32bd825ce6655	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/shard3_x.npy	1680408128	64e1a8ffd4037ed691c2c8f4d2331976ebbfebf1ae7483c404334da4655f3365	ours, derived from the team HF HumanSL shards	yes (team only)	S3
+runs/HSL3/cache/test_id2_g.npy	56928	ca92104058199987c3025e5a7e1002284c9e4ec9327a39127e54d2501846c1ef	ours (KataGo HumanSL on the official test games)	no	S4
+runs/HSL3/cache/test_id2_off.npy	113736	33005f7b8e96d8ed8e37e35786862eba74ff67238fad196add9ef55f6013c570	ours (KataGo HumanSL on the official test games)	no	S4
+runs/HSL3/cache/test_id2_t.npy	3108134	425e166812a3f350cb9f1f5c6048e5fbc3cd0ff38a6a2ec56e8aabe6dfbc3abe	ours (KataGo HumanSL on the official test games)	no	S4
+runs/HSL3/cache/test_id2_x.npy	93240308	8f52a6b57c5963879f2cd468a2e736b8fb7ea45566236002ab9728d95953c65a	ours (KataGo HumanSL on the official test games)	no	S4
+ext/lz/games_meta.parquet	12912458	8dfe1fe9cdb9ee9c01364eb9d25710e8215673e020cb01a56202997d60426390	ours, derived from the team HF LZ35 features	yes (team only)	S6
+ext/lz/v2_f35.parquet	3577862635	c384c711921a09f976bc3933ae31c4f63420412ad394d92ac01505a5e9e61d03	ours, derived from the team HF LZ35 features	yes (team only)	S6
+ext/lz/v2_f35_opponent.parquet	3577956629	c7426a138de7d21975a545c1ea534757c503fdc12e67187bd2bf977aff060b66	ours, derived from the team HF LZ35 features	yes (team only)	S6
+ext/lz/test_base35_joint1610.npz	91619634	eb3b24ee8edc6f458e9cd1ed7b7f75e810f922bf5d046178dfd3315074bb916d	ours, derived from the team HF LZ35 features	yes (team only)	S6
+runs/T1FUSE/art/.bot/artifacts/exp-bp-grid/cache_sqq.npz	58645285	fd143b8117769fa167ffe7c841f0b69a67a758d0f9cb7a27eeac35df38be0392	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-g2a-scale-s1/g2a_s1_test_embs.npz	98210916	954a72abfce26d3f7059507c69e1b99335a34ebec0f086c18f241aae4df880b1	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-g2a-scale-s1/g2a_s1_val_embs.npz	285959568	9a8d9b91be67a7b4524799228a8abfd9b389ec7a4113bc69780574473e875ad1	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-g2a-scale-s2/g2a_s2_test_embs.npz	152740624	311b84e993c8c6cdfd2681323184fb49ccadccf4b39d3e0b8659843ebf5b36cf	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-g2a-scale-s2/g2a_s2_val_embs.npz	444733756	ef45c79daa075574c4e6ee36665726b7387247606809643a520f626fdee74ad5	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-g4-deploy/g4_test_embs.npz	23506669	5f8e68b8c6647831aed704ada27972c1a1ec23d423a412fa48fe2c21f4415de1	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-g4-deploy/g4_val_embs.npz	49935030	0900a5862ca9a3e6d81fb284f7c83b3d7a7c231c9db91c44ab832a2eee5e4eeb	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-query-aware-ebbp/s31_locked_qa_ebbp.json	20251	632dc40566fb7cbf6f64e810d8ad181f8f0bd7c4198ac18a8126bedea9620a64	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-seqnet3/seqnet3_test_embs.npz	21869048	79254b74163248b6668c35182ccfb36c66f9cf0562e92058aa1bcf481fd3cecc	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-seqnet3/seqnet3_val_embs.npz	63675428	f43e602dd170f670666cccb2c40644652a4ed4a8bcb8cde0490d04e6efe721bd	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stage3-uot-bp/sub_v11_plus_slot4.csv	115242	82438b7a9a2ad83acf70b5caa5d888eb35d3aa18d8c295765f4a63e9af6f8e3d	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stylometry-v2/stylo_v2_embs.npz	19774264	9e1520157ab6309c93c9189ce8dfc064336debb21634147c90088cf880900887	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/rerank_s31_locked_k50a.json	4515	720e9cfc5c42d3837fd9d1de386f522cb7ecafe042c529b0baef38198468927d	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/stylo_v3_fused_k50a_test_scores.npz	3616005	0cda9931e33241aa9bb272844822a37214422311afc5dec2b3557a86fe2e6816	v13 artifact	yes (team only)	S12-S13
+runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/stylo_v3_fused_k50a_val_scores.npz	12455606	990aab78b8c511ccda93aa258e9205142889676ad8f11b7186bedc8710bf6eb7	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/sub_v13_stylov3_slot1.csv	115242	b1bb16b627f4a02b2eb113da0c56d2ae38214618fd515cae9967f13379d62729	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/v13_frozen_s32_acceptance.json	2751	d6230d1ec2f1ca1e90cf8863f1d19ecd2c38947a2aedf4187e2e746ba218147e	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/v13_s31_temp_calibration.json	4170	2ef2686ea4468ae88973135394bb6a8f080142c851275bc7be1cde3d34f245ee	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-tactical-seq/tactical_seq_embs_f32.npz	170642076	13d88ed543a645a1e267ba4d3751eff8e26375be7e1df8716337e8a1fd436e35	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-v11-fusion/submission_player_d3_hsl_v11_s1.csv	115242	6369eafff61ff64007f1827fe540e7203c1c6389a167afbb6fd16363c534aa2e	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.bot/artifacts/exp-v12-ultra/sub_v12_ultra_slot5.csv	115242	7a6ae588e2cb3103792c1e6270cc87c81d6a99ee720fb00b5bd89380dda58b1a	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.worktrees/exp-rerank/.cache_data/plda_val.npz	30455164	218ba3b54e29fb95465116040df46610e915d92e3a5befcae9c7eb5676b08224	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.worktrees/v7-submit/.cache_data/test/seq_emb/f_s0_test_fp32.npz	3749302	768b79e484e825a8ee09800f29aaa9224cb57225b86f421fcd5ee2ae406a63c2	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.worktrees/v7-submit/.cache_data/test/seq_emb/f_s1_test_fp32.npz	3749302	7aeecb8d1f052ae72262611ed8f344885ef58eb09485157238800ffd7470567d	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.worktrees/v7-submit/.cache_data/test/seq_emb/f_s2_test_fp32.npz	3749302	0ee3fba84957fe01ed7308796441edee6f7b79492ea127c9c1f09f4927b15abd	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/.worktrees/v7-submit/.cache_data/test/seq_emb/f_s3mn_test_fp32.npz	3749302	d3d90b51554e4047338243d4fee38fbd9748a32df8157b92762f8065364e3bcc	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/work/.cache/exp-stylometry-full/stylo_embs_full.npz	128426194	c399811cb83b2e61ccc0b36bf1ca6e145bd4927a0c3ce167389ed1ac9bd6be65	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/work/.cache/val_clean600/clean_sub_s31.npz	74645	43bb827969d9f18c39a88e9b01393f8776217a78a62b811a8ff1b2f168a0fa27	v13 artifact	yes (team only)	S12
+runs/T1FUSE/art/work/.cache/val_clean600/clean_sub_s32.npz	74391	92bea6c690dd1a00eac3bc510f2aefbb2117744c918c6c3adcbeb188259fdf9e	v13 artifact	yes (team only)	S12
+data/tests_raw/rank.zip	3447261	8e1020d5e2b86dae2e4978ee6fe790b05e6f8191279b6dbc15e32fabc02f05c7	official competition data	no (competition use only; download from the organiser)	S0
+data/tests_raw/id2.zip	35831860	11054312b9f24a175dbe2e6eebc86b56ba1442299e74bec38a3c14c15e593a58	official competition data	no (competition use only; download from the organiser)	S0
+data/tests_raw/id1.zip	30934514	f210a6f6f5edc26fcd5df85f84ca6a27a1d393962f4b6286e1c1fb6cd3c9fd7f	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/sample_submission_player_v2.csv	116843	70bf0e3cd31ce8aa0ad438c576f77b3f8c0ca3a49a8089bd026108ad3ba26c9c	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_test_public.csv	6705235	fbf6f14de57bc37bbec6e3d732143a2561887d37b1f36271223ad1a14810ac74	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_candidates2_public.csv	8114857	ac3d7d20d1a19ee7e670638b556f5c3cc021904ca4e1644bc0d0bcec4ff6616d	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_candidates2_private.csv	8210305	8e80f94689284722bd21a3f3306c476ee78aead60a4061e74a0f8aaaede36812	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_test2_private.csv	1481715	52e01bcc508e3e350f47b6430a7c841531976ac4a9d294fc2328b4570ca8a527	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_test_private.csv	6756005	eedd2630731070633dfa264897ac739aec03879f90ac57149bba033d9bd53dee	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_test2_public.csv	1468253	33485b58da29a43d53526f9f83d92ebdc4610948cb0f5249e07bba5cbdd53d6a	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/rank_prediction_test_public.csv	6775591	4691803a8306ccd65d93a90bd6d7ba767d57abe96c0660b262f1a2b756b84fef	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_candidates_public.csv	54956081	e662242cb0f0b2be2009c129abd291c9c852af7fae25d8f1e1c00208785ee24d	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/player_identification_candidates_private.csv	55008481	db2cfe33be9c1e36355fac5664b758909ef80bce1be257e55bae056fba40d963	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/README_rank_prediction.md	1778	9a095caa8bed3881a0850d878003afc3cae31dc93ecb8b8900ee37dc33e0524e	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/rank_prediction_test_private.csv	6752165	d59865e24fe2f5ad742db68108a7f59c2e41138f18c4dc2eea1aa364f3e73c73	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/README_player_identification_v2.md	4291	c0bdf850a03a0536102582e801119e64978adb36129fbdcbaf307148c531c97b	official competition data	no (competition use only; download from the organiser)	S0
+data/tests/sample_submission_rank.csv	12423	aa5016dbc04d7c64860e1b8727d2c2fa0b19a28a481fd3c674f82ed36f68ed16	official competition data	no (competition use only; download from the organiser)	S0
+data/raw/aicup2026_go_training_v1.1.tar.xz	220710452	e0880a3e8723f776e931ecce7fbc09eace9a0dd42b18a1d8ebac4a1628d2395e	official competition data	no (competition use only; download from the organiser)	S0
+ext/katago/katago-v1.18.2-cuda13.2-cudnn9.24.0-linux-x64.zip	50896760	f75ad848543014c3ff8df6e9d378efc078c07d458c5e6def06bbb5df8accb169	third party (KataGo release)	do not redistribute; download	S4
+ext/katago/b18c384nbt-humanv0.bin.gz	99066230	637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5	third party (KataGo release)	do not redistribute; download	S4
+runs/HSL_feats/gf2_target.npz	214815600	30eb0e80333b5e4e859dfe29a37eadfbf8c50479ca331c59a9df169a0d8eab37	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_feats/dbg_Xval.npz	158089969	f7aa0a348edfb87c4f807dd10c6318527849571efa306cc32a6225ab012cb2e3	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_feats/valemb_A_large.npz	21500942	48e0af3042fcab326888970ffdfcd047282440267a8e527c9cb600fac7450eb2	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_feats/dbg.npz	5999452	6a49b247eed393d895daf45c563c3deac0b906d6fe5febdc4dd1d312f2bdb029	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/A_large/test_out.npz	57178943	6ec9f24e7b2cb7ef6e0fe9d7437da2636e52be3988eda8f39c9407698cb9a5b1	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/D_fuse_weights.pkl	3904	65b9b7492bff9b9397b773e2241dfad3a36e62c5a12b7b8b717e2d1a86a0f4ba	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_v5/final/f_s3mn.npz	10916110	96bcd375176b6dbea9fa410c52955468ea09d03d1feaab02eeefc9a89975c209	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_v5/final/f_s2.npz	10916110	985dc0afdf98602f351a158e17de77aed30302e124a1ad78e31994cfacea3a88	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_v5/final/f_s0.npz	10916110	a5e5569c76e6c65c94ff93c1fc760c70ad6f328ae60ff12f6577004a6c3d30d4	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_v5/final/f_s1.npz	10916110	1cba80ce29deb39dc6b150a94467646c30f50f35e49b1c97a18c845cb08b17c1	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_final/test_gf2.npz	11190096	d681a1e7f3a2eebab4f0e10741bc44cc826d908e23b32ed2c762937a09bd2607	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_final/mlp_f2_v2.npz	5458306	ee8d0a26e4217ad0e5e1d40813f3375210f0498a721a7acfb6fc0be068d953b5	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_final/seqH_big_v2.npz	16208526	d365c7d2e9a5e8dd6403e51757425bae26324ee27f9fd107ac587ee6c983c705	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_fuse/cache31.npz	83348712	aefdbed715da63aa88d730c7107d773edde9ef44bef27993504589984353b2f4	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/HSL_fuse/cache32.npz	83348712	fde624dee591bf6679ef3232e750ec5f78ac9e1ad172eb65c49f3c5ca2facf80	ours (earlier pipeline), local substitute linked into the team root (make_root.py --local-fill)	derived from team data in part; keep private	S11-S12
+runs/T1FUSE/cache/sqq_8P_s1_s2_coexist_test.npz	4679429	45576490a5f0e82e24345cf26116861bd1f349574942cd041829b9c0dfd32e6f	ours, derived from v13 artifacts (S_qq of the test pools)	yes (team only)	S12

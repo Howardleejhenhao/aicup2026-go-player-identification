@@ -1,0 +1,15 @@
+# Python packages of the player-identification pipeline.  Versions = those of the competition runs as far as the records show:
+#   laptop venv (CPython 3.11, exact dist-info list): numpy 1.26.4, scipy 1.17.1, pandas 3.0.6, torch 2.14.1+cu130, numba 0.68.1,
+#     llvmlite 0.50.0
+# The byte-exact reproduction and every equivalence test of this repository ran with numpy 2.3.5 / pandas 2.3.3 / torch 2.12.1 (CPU),
+# numba 0.68.1 (tests/README.md).  torch: install the CUDA build matching the driver (download.pytorch.org).
+numpy==2.3.5
+scipy==1.17.1
+pandas>=2.3
+torch==2.14.1
+numba==0.68.1
+llvmlite==0.50.0
+huggingface_hub     # scripts/download_weights.py
+pyarrow             # external/leelazero/build_lz_features.py only
+orjson              # optional: faster JSON in external/humansl/annotate.py
+pytest              # tests/

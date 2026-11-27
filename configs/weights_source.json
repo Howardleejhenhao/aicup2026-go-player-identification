@@ -1,0 +1,11 @@
+{
+ "_comment": "Where the files of configs/weights_manifest.csv are downloaded from (scripts/download_weights.py). hf_repo_id is the ONE place that names the Hugging Face repository holding our released weights / intermediates (private; read access needed). team_dataset = the team's private dataset (team-restricted inputs; read access needed). Third-party files come from their official releases.",
+ "hf_repo_id": "StrengthPredict/aicup2026-go-models",
+ "hf_repo_type": "model",
+ "hf_revision": "main",
+ "team_dataset": "StrengthPredict/strength_predict-artifacts",
+ "third_party": {
+  "katago_zip": {"url": "https://github.com/lightvector/KataGo/releases/download/v1.18.2/katago-v1.18.2-cuda13.2-cudnn9.24.0-linux-x64.zip", "sha256": "f75ad848543014c3ff8df6e9d378efc078c07d458c5e6def06bbb5df8accb169", "dest": "ext/katago/katago-v1.18.2-cuda13.2-cudnn9.24.0-linux-x64.zip"},
+  "katago_humansl_model": {"url": "https://github.com/lightvector/KataGo/releases/download/v1.15.0/b18c384nbt-humanv0.bin.gz", "sha256": "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5", "dest": "ext/katago/b18c384nbt-humanv0.bin.gz"}
+ }
+}

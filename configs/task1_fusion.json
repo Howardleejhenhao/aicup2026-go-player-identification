@@ -1,0 +1,30 @@
+{
+ "_comment": "Task 1 final assembly (inference/task1/assemble_submission.py). Pool 2 (pub2 / priv2): S = S_pre_stage3(v13) + w_abs * zrow(H) with H = the HSL3 column hd_<head_tag>; soft exclusivity on g * S / tau[question size]; top 5. Pool 1 rows and the row order are copied from the base CSV (the lz12x export of the v13 chain). w_abs / temp_scale were locked on s31 only (train/late_fusion, runs/T1FUSE/routeA/lz12x/lock_s31.json); tau was fitted on s31 by train/late_fusion/fit_size_temperatures.py on the older hd19 fusion (runs/T1FUSE/routeA/hd19/excl_lock.json) and kept as it was. Values copied verbatim from those two files.",
+ "head_tag": "lz12",
+ "locked_val_tag": "lz12x",
+ "locked_val_sha256": "3c6db326c3b8db01967decbb3b7a560380eddf0d1f4577e96fc5945c7924ad15",
+ "w_abs": [
+  1.3394209742546082
+ ],
+ "w_rel": 1.25,
+ "temp_scale": 0.85,
+ "tau": {
+  "1": 0.583635495435019,
+  "2": 0.4784499636009777,
+  "3": 0.4331955038143502,
+  "5": 0.3922214626427975
+ },
+ "softex": {
+  "g": 1.5,
+  "eps": 0.05,
+  "kappa": 1.0,
+  "iters": 60,
+  "damp": 0.5
+ },
+ "base_csv": "runs/T1FUSE/routeA/lz12x/sub_t1fuse_routeA_lz12x.csv",
+ "lock_file": "runs/T1FUSE/routeA/lz12x/lock_s31.json",
+ "tau_file": "runs/T1FUSE/routeA/hd19/excl_lock.json",
+ "output": "runs/T1FUSE/routeA/lz12sx/sub_t1fuse_routeA_lz12sx.csv",
+ "expected_sha256": "b7c3dc6d96dedc442b065d0d4c5e80578e1b54ea7bfd369ff4b6f36d080baaf3",
+ "public_score": 0.9049776
+}

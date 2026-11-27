@@ -1,0 +1,67 @@
+name,family,role,all_players,head_mix2_list,list_index,optimizer,muon_lr,L,seed,epochs,d,layers,heads,emb,shards,extras,gfeat,vram_gb,threads,hardware,launcher,weights_kept,train_hours,config_source
+mu10_s410,muon,validated,0,MUV,0,muon,0.005,160,410,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,1.97,checkpoint args
+mu11_s411,muon,validated,0,MUV,1,muon,0.02,208,411,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,2.15,checkpoint args
+mu12_s412,muon,validated,0,MUV,2,muon,0.02,192,412,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.10,checkpoint args
+mu13_s413,muon,validated,0,MUV,3,muon,0.005,176,413,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.11,checkpoint args
+mu14_s414,muon,validated,0,MUV,4,muon,0.02,240,414,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.10,checkpoint args
+mu15_s415,muon,validated,0,MUV,5,muon,0.005,208,415,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.11,checkpoint args
+mu1_s12,muon,validated,0,MUV,6,muon,0.02,192,12,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,,,Colab L4,mu_launch.sh (not kept),no,,diary 11/23 00:15 and 05:25 (recipe = m11_s12; weights lost)
+mu21_s421,muon,validated,0,MUV,7,muon,0.005,224,421,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.14,checkpoint args
+mu22_s422,muon,validated,0,MUV,8,muon,0.02,208,422,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.10,checkpoint args
+mu23_s423,muon,validated,0,MUV,9,muon,0.005,160,423,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.04,checkpoint args
+mu24_s424,muon,validated,0,MUV,10,muon,0.02,176,424,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.14,checkpoint args
+mu2_s12,muon,validated,0,MUV,11,muon,0.005,192,12,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,,,Colab L4,mu_launch.sh (not kept),no,,diary 11/23 00:15 and 05:25 (recipe = m11_s12; weights lost)
+mu31_s431,muon,validated,0,MUV,12,muon,0.02,208,431,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q3.txt,yes,1.12,checkpoint args
+mu32_s432,muon,validated,0,MUV,13,muon,0.005,240,432,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q3.txt,yes,1.12,checkpoint args
+mu33_s433,muon,validated,0,MUV,14,muon,0.02,160,433,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q3.txt,yes,1.06,checkpoint args
+mu41_s441,muon,validated,0,MUV,15,muon,0.005,176,441,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q4.txt,yes,1.13,checkpoint args
+mu42_s442,muon,validated,0,MUV,16,muon,0.02,192,442,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q4.txt,yes,1.12,checkpoint args
+mu43_s443,muon,validated,0,MUV,17,muon,0.005,208,443,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q4.txt,yes,1.16,checkpoint args
+mu4_s13,muon,validated,0,MUV,18,muon,0.02,192,13,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,8.0,4,Colab L4,t2_mu4.sh (not kept),yes,,checkpoint args
+mu5_s405,muon,validated,0,MUV,19,muon,0.02,208,405,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,2.04,checkpoint args
+mu6_s406,muon,validated,0,MUV,20,muon,0.02,176,406,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,2.02,checkpoint args
+mu7_s407,muon,validated,0,MUV,21,muon,0.005,224,407,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,2.06,checkpoint args
+mu8_s408,muon,validated,0,MUV,22,muon,0.02,192,408,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,2.07,checkpoint args
+mu9_s409,muon,validated,0,MUV,23,muon,0.02,240,409,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main9.sh,yes,2.06,checkpoint args
+mu16_s416,muon,validated,0,MUV,24,muon,0.02,224,416,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.64,checkpoint args
+mu71_s471,muon,validated,0,MUV,25,muon,0.005,176,471,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main10.sh,yes,2.17,checkpoint args
+mu72_s472,muon,validated,0,MUV,26,muon,0.02,192,472,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main10.sh,yes,2.16,checkpoint args
+mz10_s610,lz,validated,0,LZV,0,muon,0.005,192,610,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.0,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy1c.txt,yes,2.17,checkpoint args
+mz11_s611,lz,validated,0,LZV,1,muon,0.005,208,611,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.4,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy0b.txt,yes,1.71,checkpoint args
+mz12_s612,lz,validated,0,LZV,2,muon,0.02,160,612,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.0,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy1d.txt,yes,2.05,checkpoint args
+mz1_s601,lz,validated,0,LZV,3,muon,0.02,192,601,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.4,6,2x RTX 4090 rented (2 models per GPU),x_vt1lz.sh qz0a.txt,yes,2.22,checkpoint args
+mz2_s602,lz,validated,0,LZV,4,muon,0.02,208,602,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.4,6,2x RTX 4090 rented (2 models per GPU),x_vt1lz.sh qz1a.txt,yes,2.03,checkpoint args
+mz3_s603,lz,validated,0,LZV,5,muon,0.02,176,603,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.4,6,2x RTX 4090 rented (2 models per GPU),x_vt1lz.sh qz0b.txt,yes,2.28,checkpoint args
+mz4_s604,lz,validated,0,LZV,6,muon,0.005,208,604,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.4,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy0c.txt,yes,1.56,checkpoint args
+mz5_s605,lz,validated,0,LZV,7,muon,0.005,208,605,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.4,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy0a.txt,yes,1.70,checkpoint args
+mz6_s606,lz,validated,0,LZV,8,muon,0.02,176,606,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.0,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy1a.txt,yes,2.09,checkpoint args
+mz7_s607,lz,validated,0,LZV,9,muon,0.02,176,607,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.5,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy0b.txt,yes,1.90,checkpoint args
+mz8_s608,lz,validated,0,LZV,10,muon,0.02,192,608,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,4.0,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy1b.txt,yes,2.02,checkpoint args
+mz9_s609,lz,validated,0,LZV,11,muon,0.02,160,609,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.5,4,2x RTX 4090 rented (2 models per GPU),x_vt1lz2.sh qy0a.txt,yes,1.85,checkpoint args
+u11a_s311,muon,all_players(test only),1,MUT,0,muon,0.02,192,311,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,14.0,6,Colab L4,x_t3mu.sh,yes,,checkpoint args
+u12a_s312,muon,all_players(test only),1,MUT,1,muon,0.02,224,312,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,14.0,6,Colab L4,x_t3mu.sh,yes,,checkpoint args
+u13a_s313,muon,all_players(test only),1,MUT,2,muon,0.02,208,313,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,14.0,6,Colab L4,x_t3mu.sh,yes,,checkpoint args
+u21a_s321,muon,all_players(test only),1,MUT,3,muon,0.02,176,321,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,14.0,6,Colab L4,x_t3mu2.sh,yes,,checkpoint args
+u22a_s322,muon,all_players(test only),1,MUT,4,muon,0.005,208,322,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,14.0,6,Colab L4,x_t3mu2.sh,yes,,checkpoint args
+u23a_s323,muon,all_players(test only),1,MUT,5,muon,0.005,240,323,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,14.0,6,Colab L4,x_t3mu2.sh,yes,,checkpoint args
+u31a_s331,muon,all_players(test only),1,MUT,6,muon,0.005,208,331,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.34,checkpoint args
+u32a_s332,muon,all_players(test only),1,MUT,7,muon,0.02,224,332,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.31,checkpoint args
+u33a_s333,muon,all_players(test only),1,MUT,8,muon,0.005,160,333,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.22,checkpoint args
+u34a_s334,muon,all_players(test only),1,MUT,9,muon,0.02,192,334,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q1.txt,yes,1.35,checkpoint args
+u41a_s341,muon,all_players(test only),1,MUT,10,muon,0.02,176,341,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.29,checkpoint args
+u42a_s342,muon,all_players(test only),1,MUT,11,muon,0.005,192,342,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.31,checkpoint args
+u43a_s343,muon,all_players(test only),1,MUT,12,muon,0.02,240,343,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.30,checkpoint args
+u44a_s344,muon,all_players(test only),1,MUT,13,muon,0.005,224,344,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q2.txt,yes,1.30,checkpoint args
+u51a_s351,muon,all_players(test only),1,MUT,14,muon,0.005,192,351,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q3.txt,yes,1.33,checkpoint args
+u52a_s352,muon,all_players(test only),1,MUT,15,muon,0.02,176,352,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q3.txt,yes,1.32,checkpoint args
+u53a_s353,muon,all_players(test only),1,MUT,16,muon,0.005,224,353,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q3.txt,yes,1.37,checkpoint args
+u61a_s361,muon,all_players(test only),1,MUT,17,muon,0.02,224,361,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q4.txt,yes,1.35,checkpoint args
+u62a_s362,muon,all_players(test only),1,MUT,18,muon,0.005,240,362,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q4.txt,yes,1.33,checkpoint args
+u63a_s363,muon,all_players(test only),1,MUT,19,muon,0.02,160,363,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,8,2x RTX 4090 rented (2 models per GPU),x_vt1.sh q4.txt,yes,1.24,checkpoint args
+u71a_s371,muon,all_players(test only),1,MUT,20,muon,0.02,208,371,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main10.sh,yes,2.52,checkpoint args
+u72a_s372,muon,all_players(test only),1,MUT,21,muon,0.005,224,372,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main10.sh,yes,2.55,checkpoint args
+u73a_s373,muon,all_players(test only),1,MUT,22,muon,0.02,240,373,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,5.0,6,RTX 5060 8GB laptop,main10.sh,yes,2.54,checkpoint args
+u97a_s397,muon,all_players(test only),1,MUT,23,muon,0.02,208,397,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,6,Colab L4,x_t4mu.sh A,yes,,checkpoint args
+u98a_s398,muon,all_players(test only),1,MUT,24,muon,0.005,176,398,18,256,6,8,256,shard0;shard1;shard2;shard3,1,,10.0,6,Colab L4,x_t4mu.sh B,yes,,checkpoint args
+uz2a_s702,lz,all_players(test only),1,LZT,0,muon,0.005,192,702,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.4,6,2x RTX 4090 rented (2 models per GPU),x_vt1lz.sh qz1a.txt,yes,2.15,checkpoint args
+uz4a_s704,lz,all_players(test only),1,LZT,1,muon,0.02,176,704,18,256,6,8,256,shard0;shard1;shard2;shard3,1,runs/HSL3/cache/lz,3.4,6,2x RTX 4090 rented (2 models per GPU),x_vt1lz.sh qz1b.txt,yes,2.44,checkpoint args

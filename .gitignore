@@ -1,0 +1,16 @@
+# data / work root: never commit data, weights, caches, scores, votes or submissions
+workdir/
+*.npy
+*.npz
+*.pt
+*.ckpt
+*.pkl
+*.parquet
+*.csv
+!configs/*.csv
+*.bin.gz
+*.zip
+*.tar*
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,37 @@
+{
+  "_comment": "Data layout below AICUP_GO_ROOT (one root for data, caches, models and outputs; the code never writes into the repository). Read by aicup_go.paths.path(key, **fields). The layout is the one of the competition work directory, so saved intermediates can be dropped in unchanged.",
+  "train_csv_dir": "data/raw/training",
+  "train_archive": "data/raw/aicup2026_go_training_v1.1.tar.xz",
+  "tests_zip_dir": "data/tests_raw",
+  "tests_csv_dir": "data/tests",
+  "proc_dir": "data/proc",
+  "moves": "data/proc/moves.npy",
+  "offs": "data/proc/offs.npy",
+  "meta": "data/proc/meta.npz",
+  "train_stats": "data/proc/stats.json",
+  "test_bundle": "data/proc/test.pkl",
+  "val_split": "data/proc/val.pkl",
+
+  "hsl3_dir": "runs/HSL3",
+  "hsl3_cache": "runs/HSL3/cache/{name}",
+  "shape_codes": "runs/HSL3/extra_{src}.npz",
+  "hsl3_out": "runs/HSL3/out",
+  "hsl3_scores": "runs/HSL3/scores",
+  "model_heads": "runs/HSL3/scores/hdm/{name}.npz",
+  "head_column": "runs/HSL3/scores/hd_{tag}_{part}.npz",
+  "head_column_summary": "runs/HSL3/scores/hd_{tag}_summary.json",
+  "t1_val_pools": "runs/HSL3/val_pools_s31_s32.pkl",
+  "hsl3_logs": "runs/HSL3/log",
+
+  "katago_dir": "ext/katago",
+  "team_hf_dir": "ext/strength_predict-artifacts",
+  "team_lz_dir": "ext/lz",
+  "humansl_annotation_dir": "runs/HSL_final",
+
+  "t1fuse_dir": "runs/T1FUSE",
+  "t1fuse_root": "runs/T1FUSE/root",
+  "t1fuse_art": "runs/T1FUSE/art",
+  "t1fuse_route": "runs/T1FUSE/routeA/{tag}",
+  "t1_team_test_scores": "runs/T1FUSE/art/.bot/artifacts/exp-stylov3-846k/stylo_v3_fused_k50a_test_scores.npz",
+  "t1_team_sqq": "runs/T1FUSE/art/.bot/artifacts/exp-bp-grid/cache_sqq.npz"
+}
