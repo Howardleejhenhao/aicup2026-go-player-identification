@@ -100,8 +100,8 @@ EQ_T1_ROOT=$AICUP_GO_ROOT python3 -m pytest -s -p no:cacheprovider tests/reprodu
 | 官方訓練集 v1.1 | [AICUP2026Data]；放成 `data/raw/aicup2026_go_training_v1.1.tar.xz` | S1 |
 | 官方測試檔 | 競賽平台下載；三個 zip 放成 `data/tests_raw/id1.zip`、`id2.zip`、`rank.zip`（解開後在 `tests/*.csv`：`player_identification_{test,candidates,test2,candidates2}_{public,private}.csv`、`rank_prediction_test_{public,private}.csv`）；平台上 zip 的原始檔名：待查 | S1 |
 | KataGo v1.18.2 與 HumanSL 模型 | 官方 release，`external/katago/download.sh` 自動下載並核對 sha256 | S4 |
-| **本隊私有資料集的讀取權限** | `configs/weights_source.json` 的 `team_dataset`；限競賽用途、不可轉傳 | 訓練棋局的 HumanSL shard（S3）、LZ35 parquet（S6） |
-| LZ35 檔 | 手動放到 `ext/lz/`：資料集的 `features/v2_f35.parquet`、`features/v2_f35_opponent.parquet`、`cache/games_meta.parquet`，以及 v13 套件的 `test_base35_joint1610.npz` | S6 |
+| **本隊私有資料集的讀取權限** | `configs/weights_source.json` 的 `team_dataset`；限競賽用途、不可轉傳。沒有權限時改用 `TEAM_FEATURES=generate`，從官方資料重新產生（[b.5](#b5-從官方資料重新產生本隊資料集的特徵不下載)） | 訓練棋局的 HumanSL shard（S3）、LZ35 parquet（S6） |
+| LZ35 檔 | 手動放到 `ext/lz/`：資料集的 `features/v2_f35.parquet`、`features/v2_f35_opponent.parquet`、`cache/games_meta.parquet`，以及 v13 套件的 `test_base35_joint1610.npz`；或依 b.5 重新產生 | S6 |
 | v13 成果檔 | 放到 `runs/T1FUSE/art/`（限本隊使用，不在 Hugging Face） | S11–S13 |
 | 固定輸入（沒有任何步驟產生） | `runs/HSL3/val_pools_s31_s32.pkl`、19 個 `hd_a19` 分類頭與 `hd_a19_{summary,test}`、`runs/T1FUSE/routeA/hd19/excl_lock.json`（`tau`）；都在 Hugging Face（前兩項在 `task1_heads`，`excl_lock.json` 在 `task1_reproduce`） | S9–S13 |
 | 硬體 | 一張 CUDA GPU（8 GB 即可，每個程序可用 `--vram` 限制）；磁碟：資料與快取數十 GB | — |
@@ -144,3 +144,25 @@ SMOKE_T1_SUBSET=<子集目錄> SMOKE_ROOT=<空目錄> VRAM_GB=2.3 bash scripts/s
 
 - 結果：12／12 步驟 PASS（RTX 5060 Laptop，每個 GPU 程序上限 2.3 GB；含 `FUSE=1`）。
 - `FUSE=1` 另跑融合鎖定（需 `SMOKE_T1_FULL` 指到含 v13 成果檔的完整根目錄）。
+
+### b.5 從官方資料重新產生本隊資料集的特徵（不下載）
+
+**有本隊資料集的讀取權限時，直接下載算好的檔仍是最快的作法**（`retrain.sh` 的預設）。重新產生需要數百 GPU 小時，而且結果不會和下載的檔逐位元組相同（GPU 浮點誤差），重新訓練的結果因此也只會接近。
+
+```bash
+TEAM_FEATURES=generate bash scripts/retrain.sh            # S3、S6 改成重新產生；其他步驟不變
+```
+
+| 步驟 | 產生 | 程式 | 需要的第三方權重 | 資源 |
+|---|---|---|---|---|
+| S3 | `ext/strength_predict-artifacts/humansl10_target/shard{0..3}/part_*.npz`（本隊資料集的檔案排法）→ 快取 `runs/HSL3/cache/shard{0..3}_*` | `external/humansl/regenerate_team_shards.sh`（`shard_games` → `annotate_shards train … --side label` → `to_shards --team-layout`）→ `build_cache` | KataGo v1.18.2、`b18c384nbt-humanv0.bin.gz`（KataGo 官方 release，sha256 見 `configs/weights_source.json`） | GPU；約 1.1×10⁹ 次評估，推算約 190 L4 小時 |
+| S6 | `ext/lz/{games_meta,v2_f35,v2_f35_opponent}.parquet` → `runs/HSL3/cache/lz*` | `external/strength_predict/regenerate.sh`（`prep` → `assets fetch` → `annotate --set base35` → `aggregate`，對手方再一次）→ `build_lz_features` | 35 個 Leela Zero 網路（zero.sjeng.org；`external/strength_predict/assets/teachers.json`） | GPU＋CPU；原始執行每一方的標注約 45 GB |
+| S6 前 | `ext/lz/test_base35_joint1610.npz`（pool-2 的 14,200 盤） | v13 G4 階段的 `annotate_test_base35.py`（指令見 [train/team_v13/UPSTREAM.md](../train/team_v13/UPSTREAM.md) §1）；`retrain.sh` 不會自動跑，缺檔時 S6 會停下 | 同上 | GPU；比賽時 RTX 5060 Laptop 約 87.5 分鐘 |
+
+- 每一步的輸入、輸出、指令全文與注意事項：[external/README.md](../external/README.md#從官方資料重新產生本隊資料集的特徵不下載)、[external/strength_predict/README.md](../external/strength_predict/README.md)。
+- 驗證（2026-12-01）：HumanSL 在 20 盤訓練棋局上和存檔快取比對，每盤標註的手完全相同、特徵差在 FP16 誤差內；`prep` 在 390 盤上和本隊資料集逐位元組相同；`strength_predict` 的原測試與本 repo 的測試（CPU、合成資料）全部通過。Leela Zero 標注與聚合**沒有**在真實權重上驗證（備份裡沒有權重）。
+
+### b.6 v13 成果檔的上游產生程式（沒有重跑）
+
+- v13 檢索鏈的成果檔（`runs/T1FUSE/art/`）在重現與重新訓練時都是固定輸入。產生它們的程式（只收最終版用到的路徑）在 `train/team_v13/upstream/`，每個成果檔 → 產生程式 → 指令 → 輸入 → 硬體的對照表在 [train/team_v13/UPSTREAM.md](../train/team_v13/UPSTREAM.md)。
+- 這些上游階段**都沒有在本 repo 重跑**；指令取自原本的腳本與紀錄，沒有紀錄的標「推定」，查不到的標「待查」（例如 `plda_val.npz` 的產生程式）。

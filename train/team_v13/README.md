@@ -5,3 +5,4 @@
 - `check_artifacts.py`：列出 Route A 還缺哪些檔案。
 - 這兩支是我們的程式，只把預設路徑改成 `aicup_go.paths`。
 - 除了上面兩行 docstring 外沒有修改。隊內資料集、第三方 teacher 權重與由資料產生的檔案不在 repo 內。
+- `upstream/` 與 [`UPSTREAM.md`](UPSTREAM.md)：最終上傳檔用到的 v13 成果檔（以及 LZ35 家族的 `test_base35_joint1610.npz`）的產生程式，只收最終路徑上的階段；逐檔對照「成果檔 → 最終流程誰讀 → 產生程式 → 指令 → 輸入 → 硬體／時間」。本 repo 沒有重跑這些階段；程式只改了路徑與個人資訊（改動紀錄在 `UPSTREAM.md` §8，原檔 sha256 在 `upstream/SHA256SUMS_original.txt`）。

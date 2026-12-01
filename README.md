@@ -4,7 +4,7 @@
 
 | 競賽 | 最終上傳檔 | 公榜 | 上傳當時名次 | 私榜 | sha256 |
 |---|---|---|---|---|---|
-| 競賽一 棋手辨識 | `submission_id_t1fuse_lz12sx.csv`（lz12sx） | 0.9049776 | 7／136 | 待公布 | `b7c3dc6d96dedc442b065d0d4c5e80578e1b54ea7bfd369ff4b6f36d080baaf3` |
+| 競賽一 棋手辨識 | `submission_id_t1fuse_lz12sx.csv`（lz12sx） | 0.9049776 | 7／136 | 0.9009915（第 9 名／136） | `b7c3dc6d96dedc442b065d0d4c5e80578e1b54ea7bfd369ff4b6f36d080baaf3` |
 
 ## 概要
 
@@ -27,7 +27,8 @@ repo 結構（每個資料夾都有自己的 README）：
 
 ```
 aicup_go/     library: paths, official scoring, SGF parsing, board replay, shape codes, prepare/ CLIs
-external/     KataGo download + HumanSL annotation, team HumanSL shard download, Leela Zero (LZ35) features
+external/     KataGo download + HumanSL annotation, team HumanSL shard download or regeneration, Leela Zero (LZ35) features
+              and their generator (strength_predict/)
 train/        one folder per trainable method (hsl3_identifier, candidate_head, late_fusion, team_v13)
 inference/    final assembly of the upload (task1/)
 configs/      the only configuration source: paths, model lists, locked values, weights manifest, sha256
@@ -65,14 +66,16 @@ $AICUP_GO_ROOT/
   data/tests_raw/{id1,id2,rank}.zip              official test files (retrain only; CSVs inside tests/)
   data/proc/                                     moves.npy, offs.npy, meta.npz, test.pkl, val.pkl
   ext/katago/                                    KataGo + HumanSL model (external/katago/download.sh)
-  ext/strength_predict-artifacts/                team dataset HumanSL shards (team-restricted)
-  ext/lz/                                        LZ35 parquet + test_base35_joint1610.npz (team-restricted)
+  ext/strength_predict-artifacts/                team dataset HumanSL shards (team-restricted), or the regenerated ones + Leela Zero weights (models/)
+  ext/lz/                                        LZ35 parquet + test_base35_joint1610.npz (team-restricted, or regenerated)
+  ext/strength_predict_work/                     work dir of the LZ35 regeneration (TEAM_FEATURES=generate)
   runs/HSL3/{cache,out,scores}/                  HSL3 caches, checkpoints, embeddings, head scores
   runs/T1FUSE/{art,root,routeA}/                 v13 artifacts, shadow root, fusion locks and outputs
 ```
 
 - 官方資料（訓練集 v1.1 [AICUP2026Data] 與測試檔）只限本競賽使用，repo 不附資料。
 - 本隊私有資料集（訓練棋局的 HumanSL shard、LZ35）與 v13 成果檔限競賽用途、不可公開或轉傳，不在 repo 內；由它們衍生的快取與模型也比照辦理。
+- HumanSL shard 與 LZ35 也可以從官方資料重新產生（產生程式在 `external/humansl/`、`external/strength_predict/`，需要 GPU 與公開的 KataGo／Leela Zero 權重；見 [docs/reproduce.md b.5](docs/reproduce.md#b5-從官方資料重新產生本隊資料集的特徵不下載)）；有資料集權限時，直接下載仍是最快的作法。
 
 ## 快速開始
 
@@ -117,6 +120,8 @@ bash scripts/retrain.sh                 # S1 S3 S4 S5 S6 S8 S9 S10 S11 S12 S13�
 
 - 每一步都會跳過已存在的輸出，可中斷後續跑。
 - 先決條件：官方資料、KataGo（自動下載）、**本隊私有資料集的讀取權限**（訓練棋局的 HumanSL shard、LZ35）、v13 成果檔，以及幾個沒有任何步驟產生的固定輸入（`val_pools_s31_s32.pkl`、`hd_a19` 系列、`excl_lock.json`，都在 Hugging Face）。
+- 沒有資料集權限時：`TEAM_FEATURES=generate bash scripts/retrain.sh` 讓 S3、S6 從官方資料重新產生 HumanSL shard 與 LZ35（KataGo HumanSL 約 1.1×10⁹ 次評估、推算約 190 L4 小時，另加 35 個 Leela Zero 網路的標注；pool-2 的 `test_base35_joint1610.npz` 要先依 UPSTREAM.md 產生）。步驟、權重來源與驗證見 [docs/reproduce.md b.5](docs/reproduce.md#b5-從官方資料重新產生本隊資料集的特徵不下載)、[external/README.md](external/README.md)。
+- v13 成果檔的上游產生程式（只收最終版用到的路徑）與對照表：[train/team_v13/UPSTREAM.md](train/team_v13/UPSTREAM.md)；這些上游階段**沒有**在本 repo 重跑（[docs/reproduce.md b.6](docs/reproduce.md#b6-v13-成果檔的上游產生程式沒有重跑)）。
 - 計算量：66 個 HSL3 模型，每個在 RTX 5060 Laptop 上約 2–2.5 小時。
 - GPU 訓練不是逐位元組可重現的：重新訓練的結果會接近、但不會等於上傳檔；要比對最終檔請用上一節。
 - smoke test（小子集、1–2 epoch，只驗證每個訓練步驟能跑）：`scripts/smoke_test.sh`。
@@ -161,7 +166,7 @@ soft exclusivity (tau by question size, eps 0.05) <-----------------------------
 
 ## 實驗結果
 
-完整表格（含沒有上傳的版本與單項實驗）見 [docs/experiments.md](docs/experiments.md)。下表只列上傳過的版本；驗證是自己的切分（融合後 sing83 s31／s32），公榜是上傳當時的分數，私榜待公布。選版一律依驗證，公榜雜訊約 ±0.002–0.008。
+完整表格（含沒有上傳的版本與單項實驗）見 [docs/experiments.md](docs/experiments.md)。下表只列上傳過的版本；驗證是自己的切分（融合後 sing83 s31／s32），公榜是上傳當時的分數；私榜只計算最後一次上傳（最終版 0.9009915，第 9 名／136）。選版一律依驗證，公榜雜訊約 ±0.002–0.008。
 
 | 版本 | 改動 | 驗證 | 公榜 | 保留／放棄 |
 |---|---|---|---|---|

@@ -13,7 +13,7 @@
 
 ## 2. 整體架構
 
-最終上傳檔 `submission_id_t1fuse_lz12sx.csv`（sha256 `b7c3dc6d96dedc442b065d0d4c5e80578e1b54ea7bfd369ff4b6f36d080baaf3`；公榜 0.9049776，上傳當時第 7 名／136；私榜待公布）由三層組成：
+最終上傳檔 `submission_id_t1fuse_lz12sx.csv`（sha256 `b7c3dc6d96dedc442b065d0d4c5e80578e1b54ea7bfd369ff4b6f36d080baaf3`；公榜 0.9049776，上傳當時第 7 名／136；私榜 0.9009915，第 9 名／136）由三層組成：
 
 1. **v13 檢索鏈**（Stage 1 多支柱檢索 ＋ Stage 2 平滑重排）：輸出 Stage 3 之前的分數矩陣 `S_pre_stage3`。最終版把它當固定輸入，不重新訓練。
 2. **HSL3 候選人分類頭欄位 H**：66 個 HSL3 Transformer 模型；每個模型在每個候選池上擬合一個 cosine 分類頭，分 Muon、LZ35 兩個家族各自平均、各佔一半（`twofam`）。
@@ -100,7 +100,7 @@ pub2 / priv2 rows + pub / priv rows of the v12 answers -> CSV (1,600 rows)
 | 項目 | 設定（最終 66 個模型共通） |
 |---|---|
 | 目標 | cosine-softmax 棋手分類（尺度 24，無 margin）[Wang2017NormFace] ＋ 0.2 × 段位交叉熵 |
-| 資料 | 訓練棋局的 HumanSL shard0–3；只用讓子 0／1、且 HumanSL 標註方確實是被標記棋手的棋局（`side_ok`），共 963,529 盤；每個類別至少 3 盤（`--minp 3`） |
+| 資料 | 訓練棋局的 HumanSL shard0–3；只用讓子 0／1、且 HumanSL 標註方確實是被標記棋手的棋局（`side_ok`），共 963,579 盤，再要求每個類別至少 3 盤（`--minp 3`）後為 963,529 盤 |
 | 驗證模型 | `--all_players 0`：800 位驗證棋手完全不進訓練 |
 | 全體棋手模型 | `--all_players 1`：驗證棋手也當類別（棋手數多約 11%），只用在測試池 |
 | 增強 | 每盤隨機遮掉 10% 的手（保留第一手；`--moves_drop 0.1`） |
@@ -171,7 +171,7 @@ pub2 / priv2 rows + pub / priv rows of the v12 answers -> CSV (1,600 rows)
 |---|---|
 | 最終檔 | `submission_id_t1fuse_lz12sx.csv`，sha256 `b7c3dc6d96dedc442b065d0d4c5e80578e1b54ea7bfd369ff4b6f36d080baaf3` |
 | 公榜 | 0.9049776（11/24 14:28 首傳；22:48 重傳同一檔，分數相同）；上傳頁名次 7／136 |
-| 私榜 | 待公布 |
+| 私榜 | 0.9009915（第 9 名／136） |
 | 驗證（融合＋softex，sing83） | s31 0.8462／s32 0.8550 |
 | 與前一版 mx24sx 的差異 | pool 1 完全相同；pool 2 第一名改了 pub2 22 題、priv2 27 題 |
 | 從存檔逐位元組重現 | `scripts/reproduce.sh`，CPU 約 10 秒（見 [reproduce.md](reproduce.md)） |

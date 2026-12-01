@@ -5,7 +5,11 @@ profiles (actual), the max legal policy (maximum) and the one-visit side-to-move
 usage: python -m external.humansl.annotate SRC GAMES.npy OUT.npz [--rules japanese --komi0 6.5 --komi1 6.5 --maxturns N --inflight 192 --threads 48]
   SRC = train (data/proc/moves.npy, meta.npz) | test (data/proc/test.pkl).  GAMES.npy = game indices in that source.
 Games with HD>=2 are skipped (handicap stones are not handled).  Paths are relative to AICUP_GO_ROOT; the KataGo engine and model default to
-the files of external/katago/download.sh (ext/katago/...).  Extra shared-library directories for the engine: LD_LIBRARY_PATH."""
+the files of external/katago/download.sh (ext/katago/...).  Extra shared-library directories for the engine: LD_LIBRARY_PATH.
+--side label (regeneration of the team shards humansl10_target, external/humansl/regenerate_team_shards.sh): annotate the moves of the SGF
+colour LABEL of the labelled player and keep the HD>=2 games (replayed without handicap stones), as the team shards do; the default
+--side scol (the labelled player's colour in the SGF move order, HD>=2 skipped) is the setting of our pool-2 test annotation.  The two are
+identical for HD 0/1 games."""
 import os, json, argparse, subprocess, threading, time, pickle, numpy as np
 from aicup_go.games import sgf_color
 from aicup_go.paths import path, resolve
@@ -21,22 +25,24 @@ ap.add_argument("--rules", default="japanese"); ap.add_argument("--komi0", type=
 ap.add_argument("--maxturns", type=int, default=0); ap.add_argument("--inflight", type=int, default=192); ap.add_argument("--threads", type=int, default=48)
 ap.add_argument("--batch", type=int, default=64); ap.add_argument("--fp16", default="true"); ap.add_argument("--katago", default="ext/katago/squashfs-root/usr/bin/katago")
 ap.add_argument("--model", default="ext/katago/b18c384nbt-humanv0.bin.gz"); ap.add_argument("--cfgdir", default="runs/HSL_work")
+ap.add_argument("--side", choices=["scol", "label"], default="scol")
 a = ap.parse_args(); a.games, a.out, a.katago, a.model, a.cfgdir = map(resolve, (a.games, a.out, a.katago, a.model, a.cfgdir))
 games = np.load(a.games)
 if a.src == "train":
     mv = np.load(os.path.join(P, "moves.npy"), mmap_mode="r"); offs = np.load(os.path.join(P, "offs.npy")); m = np.load(os.path.join(P, "meta.npz"))
-    hd = m["hd"]; scol = sgf_color(m["color"], hd)
+    hd = m["hd"]; scol = sgf_color(m["color"], hd); label = m["color"]
 else:
-    T = pickle.load(open(os.path.join(P, "test.pkl"), "rb")); mv, offs, hd, scol = T["moves"], T["offs"], T["hd"], T["scol"]
+    T = pickle.load(open(os.path.join(P, "test.pkl"), "rb")); mv, offs, hd, scol, label = T["moves"], T["offs"], T["hd"], T["scol"], T["color"]
+side = scol if a.side == "scol" else np.asarray(label)
 # The shared shards were produced on the vertically mirrored board (SGF row 'a' = GTP row 1, i.e. GTP row = y + 1); the stored
 # action is the KataGo policy index of that mirrored point ((18 - y) * 19 + x).  Same convention here so features match.
 gtp = lambda p: "pass" if p == 361 else f"{COLS[p % 19]}{p // 19 + 1}"
 kidx = lambda p: np.where(p == 361, 361, (18 - p // 19) * 19 + p % 19)
 jobs = {}
 for g in games:
-    if hd[g] >= 2: continue
+    if hd[g] >= 2 and a.side == "scol": continue
     s = np.asarray(mv[offs[g]:offs[g + 1]]); col = s >> 9; pt = s & 511
-    turns = np.flatnonzero(col == scol[g]); turns = turns[:a.maxturns] if a.maxturns else turns
+    turns = np.flatnonzero(col == side[g]); turns = turns[:a.maxturns] if a.maxturns else turns
     jobs[int(g)] = dict(moves=[["W" if c else "B", gtp(int(p))] for c, p in zip(col, pt)], turns=turns, act=kidx(pt[turns].astype(np.int64)), hd=int(hd[g]))
 print("games", len(jobs), "target moves", sum(len(j["turns"]) for j in jobs.values()), "evals", 10 * sum(len(j["turns"]) for j in jobs.values()), flush=True)
 os.makedirs(a.cfgdir, exist_ok=True); cfg = os.path.join(a.cfgdir, os.path.basename(a.out) + ".cfg")
