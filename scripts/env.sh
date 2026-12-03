@@ -7,6 +7,10 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; export REPO
 export AICUP_GO_ROOT="${AICUP_GO_ROOT:-$REPO/workdir}"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}" PYTHONUNBUFFERED=1
 PY="${PY:-python3}"; export PY
+# Verified on Linux / WSL2 (GNU coreutils: nproc, sha256sum).  On systems without them (e.g. macOS) fall back to
+# getconf / shasum -a 256 (same digests and -c format); this fallback has not been run end-to-end.
+command -v nproc >/dev/null 2>&1 || nproc() { getconf _NPROCESSORS_ONLN; }
+command -v sha256sum >/dev/null 2>&1 || sha256sum() { shasum -a 256 "$@"; }
 export NPROC="${NPROC:-$(nproc)}"
 mkdir -p "$AICUP_GO_ROOT"
 log() { echo "$(date -u +%H:%M:%S) $*"; }

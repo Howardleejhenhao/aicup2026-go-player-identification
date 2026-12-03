@@ -10,6 +10,7 @@
 #   --team-chain   additionally run the original last stage through the v13 chain (train/late_fusion/softex_export.py; needs
 #                  torch + numba and the v13 artifacts under runs/T1FUSE/art) and check that its CSV is identical too
 # usage: AICUP_GO_ROOT=/path/to/workdir bash scripts/reproduce.sh [--from-heads] [--team-chain]
+# Verified on Linux / WSL2 Ubuntu 24.04 (GNU sha256sum); scripts/env.sh falls back to `shasum -a 256` where sha256sum is missing.
 set -euo pipefail; source "$(dirname "${BASH_SOURCE[0]}")/env.sh"; cd "$AICUP_GO_ROOT"
 FROM_HEADS=0; TEAM=0
 for o in "$@"; do case $o in --from-heads) FROM_HEADS=1;; --team-chain) TEAM=1;; *) echo "unknown option $o"; exit 2;; esac; done

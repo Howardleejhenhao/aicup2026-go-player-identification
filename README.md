@@ -47,12 +47,17 @@ docs/         detailed documentation (this README links every page)
 | Python | 筆電 CPython 3.11；租用機 Python 3.12 | CPython 3.11 |
 | 主要套件 | torch 2.14.1（cu130／cu132）、numpy 1.26.4（筆電）／2.x（租用機）、scipy 1.17.1、pandas 3.0.6、numba 0.68.1 | numpy 2.3.5、pandas 2.3.3、torch 2.12.1（CPU）、numba 0.68.1 |
 
+安裝與設定（在 repo 根目錄執行）：
+
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt     # torch 請裝符合驅動的 CUDA 版本（download.pytorch.org）
+export AICUP_GO_ROOT=$PWD/workdir   # 資料、快取、模型、輸出的根目錄（可省略，預設即此）
 ```
 
 - 只做逐位元組重現時，只需要 `numpy`、`scipy`、`pandas`、`huggingface_hub`（見 [docs/reproduce.md](docs/reproduce.md#0-共同準備)）。
+- 每支 shell 腳本都會 `source scripts/env.sh`，它讀 `AICUP_GO_ROOT`（預設 `<repo>/workdir`）、`PY`（預設 `python3`）、`NPROC`（預設全部核心），並把 repo 加進 `PYTHONPATH`。
+- 平台：整個流程只在 Linux（WSL2 Ubuntu 24.04 LTS）上驗證過。腳本依賴 GNU coreutils 的 `nproc` 與 `sha256sum`；沒有這兩個指令的系統（例如 macOS）由 `scripts/env.sh` 改用 `getconf _NPROCESSORS_ONLN` 與 `shasum -a 256`（雜湊值與 `-c` 格式相同），這個替代路徑沒有跑過完整流程。KataGo 下載的是 Linux x64 CUDA 版，GPU 步驟需要 Linux／WSL。
 - 外部模型：KataGo v1.18.2 與 HumanSL 模型 `b18c384nbt-humanv0`（`external/katago/download.sh` 從官方 release 下載並核對 sha256）。網址與 sha256 在 `configs/weights_source.json`。
 - 生成式 AI：比賽期間使用 Claude Code [Anthropic2025] 協助撰寫程式、執行與整理實驗（見 [docs/innovation.md §5](docs/innovation.md#5-生成式-ai-的使用)）。
 
