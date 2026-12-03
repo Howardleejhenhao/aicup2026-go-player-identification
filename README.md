@@ -59,7 +59,7 @@ export AICUP_GO_ROOT=$PWD/workdir   # 資料、快取、模型、輸出的根目
 - 每支 shell 腳本都會 `source scripts/env.sh`，它讀 `AICUP_GO_ROOT`（預設 `<repo>/workdir`）、`PY`（預設 `python3`）、`NPROC`（預設全部核心），並把 repo 加進 `PYTHONPATH`。
 - 平台：整個流程只在 Linux（WSL2 Ubuntu 24.04 LTS）上驗證過。腳本依賴 GNU coreutils 的 `nproc` 與 `sha256sum`；沒有這兩個指令的系統（例如 macOS）由 `scripts/env.sh` 改用 `getconf _NPROCESSORS_ONLN` 與 `shasum -a 256`（雜湊值與 `-c` 格式相同），這個替代路徑沒有跑過完整流程。KataGo 下載的是 Linux x64 CUDA 版，GPU 步驟需要 Linux／WSL。
 - 外部模型：KataGo v1.18.2 與 HumanSL 模型 `b18c384nbt-humanv0`（`external/katago/download.sh` 從官方 release 下載並核對 sha256）。網址與 sha256 在 `configs/weights_source.json`。
-- 生成式 AI：比賽期間使用 Claude Code [Anthropic2025] 協助撰寫程式、執行與整理實驗（見 [docs/innovation.md §5](docs/innovation.md#5-生成式-ai-的使用)）。
+- 生成式 AI：見[生成式 AI 使用聲明](#生成式-ai-使用聲明)。
 
 ## 資料放置
 
@@ -268,6 +268,15 @@ soft exclusivity (tau by question size, eps 0.05) <-----------------------------
 3. **兩家族平均**。依最佳化器／輸入分家族各自平均再各半，而非所有模型一票；測試池有答案檢查 +0.0063（sd 0.0019）。
 4. **Muon 用於棋手辨識 Transformer**（自行實作與參數分工）：分類頭 s31 0.7495 → 0.7825；公榜 0.8994 → 0.9070（mx8sx）。
 5. **LZ35 每盤向量零初始化注入每手 Transformer**：單模型沒有增益，當獨立家族才有。
+
+## 生成式 AI 使用聲明
+
+- 本隊在比賽期間與賽後整理時使用了 Claude Code [Anthropic2025] 等 AI 程式代理（AI coding agents）協助：
+  - 競賽程式：撰寫與修改資料處理、模型訓練、融合與組檔的程式；
+  - 實驗：排程、監看與執行實驗，整理實驗紀錄與數字；
+  - 文件與報告：整理本程式庫與文件（README、`docs/`），以及協助撰寫競賽報告。
+- 實驗設計、數字與取捨都有紀錄可查（[docs/experiments.md](docs/experiments.md)）；與 [docs/innovation.md §5](docs/innovation.md#5-生成式-ai-的使用) 一致。具體分工與人工審核方式：待查（由報告補充）。
+- 最終上傳檔由本 repo 的程式產生，可依 [重現（下載權重）](#重現下載權重) 逐位元組驗證。
 
 ## 參考文獻
 
