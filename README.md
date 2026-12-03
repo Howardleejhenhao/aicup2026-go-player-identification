@@ -190,14 +190,20 @@ soft exclusivity (tau by question size, eps 0.05) <-----------------------------
 
 ### 外部模型與資料（細節與授權見 [docs/models.md](docs/models.md)）
 
-| 資源 | 用途 | 是否修改 |
-|---|---|---|
-| 官方訓練集 v1.1 與測試檔 [AICUP2026Data] | 全部 | 只做格式轉換，未刪改棋譜 |
-| KataGo v1.18.2 [Wu2019; KataGo2026] ＋ HumanSL `b18c384nbt-humanv0`（v1.15.0）[KataGo2024] | 每手 HumanSL 特徵；v13 的 G2-A trunk 特徵 | 未修改，只以 analysis engine 查詢 |
-| Leela Zero 網路 35 個（LZ35）[LeelaZero] | 只用算好的每盤統計 | 未直接執行 |
-| Muon [Jordan2024] | HSL3 最佳化 | 依方法自行重寫 |
-| PyTorch、NumPy、SciPy、pandas、Numba [Paszke2019; Harris2020; Virtanen2020; McKinney2010; Lam2015] | 訓練與資料處理 | 未修改 |
-| Google Colab [GoogleColab]、Hugging Face Hub [HFHub] | 算力；權重下載 | — |
+| 資源 | 用途 | 是否修改 | 授權 |
+|---|---|---|---|
+| 官方訓練集 v1.1 與測試檔 [AICUP2026Data] | 全部 | 只做格式轉換，未刪改棋譜 | 只限本競賽使用；repo 不附 |
+| KataGo v1.18.2 引擎 [Wu2019; KataGo2026] | 以 analysis engine 查詢 HumanSL 每手特徵 | 未修改 | KataGo repo LICENSE（MIT 式） |
+| KataGo HumanSL `b18c384nbt-humanv0.bin.gz`（v1.15.0）[KataGo2024] | S4 每手 HumanSL 特徵；`TEAM_FEATURES=generate` 時 S3 重新產生訓練 shard | 未修改 | [KataGo 神經網路授權](https://katagotraining.org/network_license/)（明列涵蓋 KataGo Human SL Network） |
+| KataGo HumanSL `b18c384nbt-humanv0.ckpt`（v1.15.0，PyTorch 版） | 只用在 v13 的 G2-A 上游階段（trunk 特徵；本 repo 沒有重跑） | 未修改 | 同上 |
+| Leela Zero 網路 35 個（LZ35）[LeelaZero] | 只用算好的每盤統計；`TEAM_FEATURES=generate` 時才下載標注 | 未修改 | **授權未核驗**；來源 URL 與 sha256 見 [external/strength_predict/assets/teachers.json](external/strength_predict/assets/teachers.json) |
+| Leela Zero 程式（`src/Network.cpp`） | `external/strength_predict/strength_predict/lz_policy.py` 以 PyTorch 重寫其前向計算與權重格式 | 衍生程式 | GPL-3.0-or-later（見 [third_party/README.md](external/strength_predict/third_party/README.md)） |
+| Muon [Jordan2024] | HSL3 最佳化 | 依方法自行重寫 | 方法引用 |
+| PyTorch、NumPy、SciPy、pandas、Numba [Paszke2019; Harris2020; Virtanen2020; McKinney2010; Lam2015] | 訓練與資料處理 | 未修改 | 各自的開源授權 |
+| Google Colab [GoogleColab]、Hugging Face Hub [HFHub] | 算力；權重下載 | — | — |
+
+- 第三方權重一律不轉存，只記錄官方下載網址與 sha256（`configs/weights_source.json`、`teachers.json`）。
+- 本 repo 根目錄沒有 LICENSE：授權方式需由權利人決定，尚未選定。
 
 ### 自行訓練的模型
 

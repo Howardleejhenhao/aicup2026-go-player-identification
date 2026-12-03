@@ -55,7 +55,7 @@ cp $W/cache/games_meta.parquet $W/features/v2_f35.parquet $W/features/v2_f35_opp
 
 ## 需要的第三方權重
 
-35 個 Leela Zero 網路 [LeelaZero]，`assets fetch` 從 zero.sjeng.org 下載並核對 sha256（完整 URL 與 sha256 在 `assets/teachers.json`）。權重沒有明確的授權條款，所以本 repo 不附權重，只記錄 URL 與 hash。分組與名稱來自 GoAIRatings 排行榜。
+35 個 Leela Zero 網路 [LeelaZero]，`assets fetch` 從 zero.sjeng.org 下載並核對 sha256（完整 URL 與 sha256 在 `assets/teachers.json`）。權重的授權未核驗（沒有找到明確的授權條款；Leela Zero 程式的 GPL-3.0 不等於權重授權），所以本 repo 不附權重，只記錄 URL 與 hash。分組與名稱來自 GoAIRatings 排行榜。
 
 | # | id（欄名） | 集合 | GoAIRatings 分組 | 名稱 | 網路 hash（zero.sjeng.org 檔名，前 16 碼） | `.gz` sha256（前 12 碼） | 推論精度 |
 |---|---|---|---|---|---|---|---|
