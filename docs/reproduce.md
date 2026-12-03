@@ -2,10 +2,29 @@
 
 > 回到 [README](../README.md)。兩條路：
 > (a) **下載權重與中間檔，逐位元組重現上傳檔**（CPU、數十秒，已驗證）；
-> (b) **從官方資料完整重新訓練**（GPU、數百 GPU 小時；結果接近但不會逐位元組相同）。
+> (b) **固定 v13 產物下重新訓練 HSL3**（GPU、數百 GPU 小時；結果接近但不會逐位元組相同）。v13 檢索鏈的成果檔是固定輸入、上游沒有重跑，缺少的模型與上游資料列在 [b.3](#b3-重新訓練的結果與限制缺少的模型與上游資料)。
 > 所有指令都在 repo 根目錄執行；所有資料、快取、模型與輸出都在 `AICUP_GO_ROOT`（預設 `<repo>/workdir`），程式不寫入 repo。
 
 ## 0. 共同準備
+
+### 0.1 存取權限
+
+| 資源 | 位置 | 需要的權限 | 取得方式 |
+|---|---|---|---|
+| 程式碼 | GitHub `Howardleejhenhao/aicup2026-go-player-identification`（私有） | 讀取 | 由 repo 擁有者加入為 collaborator |
+| 權重與重現用中間檔 | Hugging Face model repo `StrengthPredict/aicup2026-go-models`（私有；`configs/weights_source.json` 的 `hf_repo_id`） | 讀取 | 由 Hugging Face 組織 `StrengthPredict` 授予；見 [a.1](#a1-取得-hugging-face-讀取權限) |
+| 本隊私有資料集（HumanSL shard、LZ35） | Hugging Face `StrengthPredict/strength_predict-artifacts`（`team_dataset`） | 限本隊、競賽用途 | 不對外提供；改用 [b.5](#b5-從官方資料重新產生本隊資料集的特徵不下載) 從官方資料重新產生 |
+| v13 成果檔（`runs/T1FUSE/art/`） | 不在 GitHub／Hugging Face | 限本隊 | 不對外提供；(a) 只需要其中已放在 Hugging Face 的 `stylo_v3_fused_k50a_test_scores.npz` |
+| 官方訓練集與測試檔 | 競賽平台／[AICUP2026Data] | 只限本競賽 | 向主辦單位取得 |
+
+- 申請權限的聯絡窗口：待補（由本隊 TEAM_11488 填寫）。
+
+### 0.2 已驗證的版本與平台
+
+- (a) 的驗證紀錄（2026-11-27）對應當日的初版 commit `7f5c510`（沒有另外記錄驗證時的 commit hash）；`1632997` 相對它在重現路徑用到的 `scripts/`、`inference/`、`aicup_go/`、`configs/`、`train/candidate_head/` 沒有改動。2026-12-03 的整理 commit 只改了文件、`configs/weights_source.json` 的授權說明欄位，以及兩處不影響數值的程式（`check_submission.py` 的格式檢查更嚴格、`env.sh` 的替代指令），之後沒有在真實資料上重跑 (a)。
+- 平台：只在 Linux（WSL2 Ubuntu 24.04 LTS）上驗證；腳本依賴 GNU `nproc` 與 `sha256sum`，缺少時 `scripts/env.sh` 改用 `getconf _NPROCESSORS_ONLN` 與 `shasum -a 256`（未跑過完整流程）。
+
+### 0.3 安裝
 
 ```bash
 git clone https://github.com/Howardleejhenhao/aicup2026-go-player-identification.git aicup2026-go-player-identification
@@ -91,7 +110,9 @@ EQ_T1_ROOT=$AICUP_GO_ROOT python3 -m pytest -s -p no:cacheprovider tests/reprodu
 
 - 新舊程式的等價測試（`tests/equivalence/`）需要比賽時的參考程式與資料根目錄，環境變數見 `tests/README.md`；2026-11-27 的 14 個測試全部相同。
 
-## (b) 完整重新訓練
+## (b) 固定 v13 產物下重新訓練 HSL3
+
+這不是從零開始的完整重新訓練：v13 檢索鏈的成果檔（`runs/T1FUSE/art/`）是固定輸入，產生它們的上游階段沒有在本 repo 重跑（b.6）。
 
 ### b.1 先決條件
 
@@ -127,11 +148,42 @@ bash scripts/retrain.sh S8 S9                 # 只跑指定步驟；已存在�
 | S12 | 只在 s31 鎖定 w／溫度 → s32 看一次 → v13 匯出（`train/late_fusion/run_lock.sh lz12x`；`WORKERS` 預設 4、`CPUSET` 預設全部核心） | CPU；s31 鎖定約 20 分鐘 |
 | S13 | 以新的鎖定值組上傳檔（`inference.task1.assemble_submission --from-lock lz12x`）→ `runs/T1FUSE/routeA/lz12sx_retrain/sub_t1fuse_routeA_lz12sx_retrain.csv` | CPU |
 
-### b.3 重新訓練的結果與限制
+### 各階段的輸入／輸出與驗證
+
+路徑相對於 `AICUP_GO_ROOT`；指令在 repo 根目錄執行。先定義一個比對比賽存檔 sha256 的小函式（`configs/sha256/task1_inputs.tsv` 的欄位：路徑、大小、sha256、種類、限制、步驟）：
+
+```bash
+vstep() { awk -F'\t' -v s="$1" 'NR>1 && $6==s {print $3"  "$1}' configs/sha256/task1_inputs.tsv | (cd "$AICUP_GO_ROOT" && sha256sum -c -); }
+```
+
+| 階段 | 輸入 | 輸出 | 驗證指令 |
+|---|---|---|---|
+| (a) 重現 | `configs/sha256/task1_reproduce_inputs.sha256` 列出的 9 個檔 | `runs/T1FUSE/routeA/lz12sx_repro/sub_t1fuse_routeA_lz12sx.csv` | `bash scripts/reproduce.sh`（內含輸入 `sha256sum -c`、`check_submission`、輸出 sha256 比對；最後一行 `REPRO_TASK1_OK`） |
+| (a) `--from-heads` | `configs/sha256/task1_head_column_inputs.sha256` 的 89 個檔 | `runs/HSL3/scores/hd_lz12x_rep_*`、`hd_lz12_rep_*` | `bash scripts/reproduce.sh --from-heads`（和 `configs/sha256/task1_expected_outputs.sha256` 比對） |
+| S1 | `data/raw/aicup2026_go_training_v1.1.tar.xz`、`data/tests_raw/{id1,id2,rank}.zip` | `data/proc/{moves.npy,offs.npy,meta.npz,test.pkl,val.pkl}` | `vstep S1-S2` |
+| S3 | 本隊 shard（下載）或 `TEAM_FEATURES=generate` 重新產生 | `runs/HSL3/cache/shard{0..3}_*` | `vstep S3`（下載的 shard；重新產生的只會接近） |
+| S4 | `data/proc/test.pkl`、KataGo v1.18.2、`b18c384nbt-humanv0.bin.gz` | `runs/HSL3/cache/test_id2_*` | `vstep S4`（KataGo 檔一定相同；GPU 標註不是逐位元組可重現，快取只會接近） |
+| S5 | `data/proc` | `runs/HSL3/extra_{train,test}.npz` | `vstep S5` |
+| S6 | `data/proc`、`ext/lz/*.parquet`、`ext/lz/test_base35_joint1610.npz` | `runs/HSL3/cache/{nh_own,nh_opp}_*`、`runs/HSL3/cache/lz*` | `vstep S6` |
+| S8 | S3–S6 的快取、`configs/task1_models.csv` | `runs/HSL3/out/NAME.pt`、`NAME.npz`、`NAME_test.npz` | 沒有逐位元組的比對（GPU）；看 `runs/HSL3/log/` 的 loss，以及 S9 log 裡每個模型的 s31／s32 分數 |
+| S9 | S8 的嵌入、`runs/HSL3/val_pools_s31_s32.pkl`、`data/proc/{meta.npz,test.pkl}` | `runs/HSL3/scores/hdm/NAME.npz` | `runs/HSL3/log/fit_model_heads.log` 的每模型 s31／s32 分數 |
+| S10 | S9 的分類頭、全體棋手模型的 `NAME_test.npz`、`hd_a19` 系列 | `runs/HSL3/scores/hd_lz12x_{val,test}.npz`、`hd_lz12_{val,test}.npz` | `runs/T1FUSE/log_write_lz12x.txt` 的 `val s31/s32 head-only` 分數、每個全體棋手模型的 `added`／`DROPPED` |
+| S11 | v13 成果檔 `runs/T1FUSE/art/` | `runs/T1FUSE/root/` | `train/team_v13/check_artifacts.py`（`retrain.sh` 會印出最後 12 行） |
+| S12 | S10 的欄位、S11 的目錄 | `runs/T1FUSE/routeA/lz12x/lock_s31.json`、`sub_t1fuse_routeA_lz12x.csv` | log 中的 s31 鎖定值與 s32 一次驗證分數 |
+| S13 | S12 的鎖定、S10 的欄位、`excl_lock.json` | `runs/T1FUSE/routeA/lz12sx_retrain/sub_t1fuse_routeA_lz12sx_retrain.csv` | `python3 -m inference.task1.check_submission runs/T1FUSE/routeA/lz12sx_retrain/sub_t1fuse_routeA_lz12sx_retrain.csv`（只驗格式；分數只會接近上傳檔） |
+
+### b.3 重新訓練的結果與限制；缺少的模型與上游資料
 
 - GPU 訓練不是逐位元組可重現的，所以重新訓練的上傳檔會接近、但不會和上傳檔逐位元組相同；要比對最終檔，請用 (a)。
 - 沒有保留權重的模型（`mu1_s12`、`mu2_s12`）重新訓練時會用相同設定重練，結果不會和比賽時相同。
 - 測試棋譜 KataGo 標註的實際指令沒有留存，S4 用的是腳本預設值。
+- 缺少、因而無法重新產生的模型與上游資料：
+  - v13 檢索鏈的上游階段沒有重跑（b.6）；v13 G2-A S2 的 21 個模型權重與 v13 從零重跑需要的 7 個中間檔沒有保留（[models.md §4](models.md#4-沒有保留的權重對重現的影響)）。
+  - v13 成果檔限本隊使用，不在 Hugging Face；沒有它就不能跑 S11–S13。
+  - 47 個 AdamW 模型只保留部分權重；最終版只用到 19 個 `hd_a19` 的分類頭分數（固定輸入）。
+  - 固定輸入 `val_pools_s31_s32.pkl`、`hd_a19` 系列、`excl_lock.json` 沒有任何步驟產生，只能下載。
+  - `ext/lz/test_base35_joint1610.npz` 只能下載（限本隊）或依 UPSTREAM.md 的 G4 階段另外產生。
+  - 重新產生 LZ35 的 Leela Zero 標注與聚合沒有在真實權重上驗證（b.5）。
 
 ### b.4 快速測試（smoke test）
 

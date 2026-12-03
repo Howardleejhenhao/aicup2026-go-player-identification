@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full retrain (player identification), steps in dependency order.  GPU training is not bit-reproducible: the result is close to,
-# not identical with, the uploaded file (README 重現（重新訓練）).  Each step skips outputs that exist.
+# not identical with, the uploaded file (README 固定 v13 產物下重新訓練 HSL3).  Each step skips outputs that exist.
 #   S1   official data -> data/proc (aicup_go.prepare: train_arrays, test_bundle, val_split)                                        CPU
 #   S3   team HumanSL shards of the training games -> runs/HSL3/cache/shard{0..3} (TEAM-RESTRICTED download, or regenerated; external/humansl) CPU
 #   S4   our KataGo HumanSL annotation of the 14,200 pool-2 test games -> runs/HSL3/cache/test_id2 (external/katago + external/humansl) GPU

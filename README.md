@@ -20,7 +20,7 @@
 | [docs/models.md](docs/models.md) | 外部模型與授權、自行訓練的模型（數量、機器、時間、保留與否）、Hugging Face 檔案集合 |
 | [docs/experiments.md](docs/experiments.md) | 所有版本：改動、驗證、公榜、是否上傳、保留／放棄原因 |
 | [docs/innovation.md](docs/innovation.md) | 創新性與「修改了外部資源的哪一部分」 |
-| [docs/reproduce.md](docs/reproduce.md) | 重現的完整步驟：(a) 下載權重逐位元組重現、(b) 完整重新訓練 |
+| [docs/reproduce.md](docs/reproduce.md) | 重現的完整步驟：(a) 下載權重逐位元組重現、(b) 固定 v13 產物下重新訓練 HSL3；各階段的輸入／輸出／驗證指令 |
 | [docs/references.md](docs/references.md) | 參考文獻（APA 7）與核對狀態 |
 
 repo 結構（每個資料夾都有自己的 README）：
@@ -82,6 +82,22 @@ $AICUP_GO_ROOT/
 - 本隊私有資料集（訓練棋局的 HumanSL shard、LZ35）與 v13 成果檔限競賽用途、不可公開或轉傳，不在 repo 內；由它們衍生的快取與模型也比照辦理。
 - HumanSL shard 與 LZ35 也可以從官方資料重新產生（產生程式在 `external/humansl/`、`external/strength_predict/`，需要 GPU 與公開的 KataGo／Leela Zero 權重；見 [docs/reproduce.md b.5](docs/reproduce.md#b5-從官方資料重新產生本隊資料集的特徵不下載)）；有資料集權限時，直接下載仍是最快的作法。
 
+## 存取權限與已驗證的版本
+
+本 repo、權重與部分中間檔都是私有的。審查者需要的權限與取得方式：
+
+| 資源 | 位置 | 需要的權限 | 取得方式 |
+|---|---|---|---|
+| 程式碼（本 repo） | GitHub `Howardleejhenhao/aicup2026-go-player-identification`（私有） | 讀取 | 由 repo 擁有者加入為 collaborator |
+| 權重與重現用中間檔 | Hugging Face model repo `StrengthPredict/aicup2026-go-models`（私有；本競賽的檔案在 `task1/`） | 讀取 | 由 Hugging Face 組織 `StrengthPredict` 授予讀取權限，再 `huggingface-cli login`（或 `HF_TOKEN`） |
+| 本隊私有資料集（訓練棋局的 HumanSL shard、LZ35） | Hugging Face `StrengthPredict/strength_predict-artifacts`（`configs/weights_source.json` 的 `team_dataset`） | 限本隊、競賽用途，不可轉傳 | 不對外提供；可用 `TEAM_FEATURES=generate` 從官方資料重新產生（[docs/reproduce.md b.5](docs/reproduce.md#b5-從官方資料重新產生本隊資料集的特徵不下載)） |
+| v13 成果檔（`runs/T1FUSE/art/`） | 不在 GitHub／Hugging Face | 限本隊 | 不對外提供；逐位元組重現只需要其中的 `stylo_v3_fused_k50a_test_scores.npz`（已在 Hugging Face） |
+| 官方訓練集與測試檔 | 競賽平台／[AICUP2026Data] | 只限本競賽 | 向主辦單位取得；repo 不附 |
+
+- 申請權限的聯絡窗口：待補（由本隊 TEAM_11488 填寫）。
+- 已驗證的版本：逐位元組重現的驗證紀錄（2026-11-27）對應當日的初版 commit `7f5c510`（repo 沒有另外記錄驗證時的 commit hash）。`1632997` 相對 `7f5c510`，重現路徑用到的 `scripts/`、`inference/`、`aicup_go/`、`configs/`、`train/candidate_head/` 沒有任何改動。
+- 之後的整理 commit（2026-12-03）只改了文件、`configs/weights_source.json` 的授權說明欄位（腳本只讀原有欄位），以及兩處不影響數值的程式：`inference/task1/check_submission.py` 改成更嚴格的格式檢查（只在合成資料上測過有效與無效輸入，沒有在真實輸出上重跑）、`scripts/env.sh` 在缺少 `nproc`／`sha256sum` 時改用替代指令（Linux 上行為不變）。
+
 ## 快速開始
 
 ```bash
@@ -91,6 +107,20 @@ huggingface-cli login                                                  # 需被�
 python3 scripts/download_weights.py --set task1_reproduce --include-restricted
 bash scripts/reproduce.sh     # -> REPRO_TASK1_OK sha256 b7c3dc6d...
 ```
+
+## 重要模組的輸入／輸出
+
+路徑都相對於 `AICUP_GO_ROOT`；完整的步驟與驗證指令見 [docs/reproduce.md](docs/reproduce.md#各階段的輸入輸出與驗證)。
+
+| 階段 | 模組（指令） | 輸入 | 輸出 | 驗證 |
+|---|---|---|---|---|
+| 重現 (a) | `inference.task1.assemble_submission`（`scripts/reproduce.sh`） | 9 個檔（`configs/sha256/task1_reproduce_inputs.sha256`）：`hd_lz12_*`、v13 的 `stylo_v3_fused_k50a_test_scores.npz`、鎖定檔、`test.pkl` 等 | `runs/T1FUSE/routeA/lz12sx_repro/sub_t1fuse_routeA_lz12sx.csv` | 腳本內 `sha256sum -c` 輸入；`inference.task1.check_submission`；輸出 sha256 = `configs/sha256/task1_final_submission.sha256`，最後一行 `REPRO_TASK1_OK` |
+| S1 前處理 | `aicup_go.prepare.{train_arrays,test_bundle,val_split}` | `data/raw/aicup2026_go_training_v1.1.tar.xz`、`data/tests_raw/{id1,id2,rank}.zip` | `data/proc/{moves.npy,offs.npy,meta.npz,test.pkl,val.pkl}` | 和比賽存檔的 sha256 比對（`task1_inputs.tsv` 的 `S1-S2` 列） |
+| S3／S4 HumanSL 特徵 | `external.humansl.*`、`external/katago/download.sh` | 本隊 shard（或重新產生）；KataGo v1.18.2 ＋ `b18c384nbt-humanv0.bin.gz` | `runs/HSL3/cache/shard{0..3}_*`、`runs/HSL3/cache/test_id2_*` | `task1_inputs.tsv` 的 `S3`、`S4` 列（GPU 標註不是逐位元組可重現，重新產生時只會接近） |
+| S5／S6 棋形碼、單方快取、LZ35 | `aicup_go.prepare.{shape_codes,move_caches}`、`external.leelazero.build_lz_features` | `data/proc`、`ext/lz/*.parquet`、`test_base35_joint1610.npz` | `runs/HSL3/extra_{train,test}.npz`、`runs/HSL3/cache/{nh_own,nh_opp,lz}*` | `task1_inputs.tsv` 的 `S5`、`S6` 列 |
+| S8 HSL3 模型 | `train.hsl3_identifier.task1_models` | S3–S6 的快取、`configs/task1_models.csv` | `runs/HSL3/out/NAME.pt`、`NAME.npz`（驗證嵌入）、`NAME_test.npz`（測試嵌入） | GPU 不是逐位元組可重現；看訓練 log 的 loss 與 S9 的驗證分數 |
+| S9／S10 候選人分類頭、欄位 | `train.candidate_head.{fit_model_heads,build_column}` | S8 的嵌入、`runs/HSL3/val_pools_s31_s32.pkl`、`hd_a19` 系列 | `runs/HSL3/scores/hdm/NAME.npz`、`runs/HSL3/scores/hd_lz12x_*`、`hd_lz12_*` | 用下載的嵌入時：`reproduce.sh --from-heads`（和存檔比 sha256）；重新訓練時看 log 的 s31／s32 分數 |
+| S11–S13 融合、軟性互斥、組檔 | `train/late_fusion/run_lock.sh`、`inference.task1.assemble_submission --from-lock` | S10 的欄位、v13 成果檔、`excl_lock.json` | `runs/T1FUSE/routeA/lz12sx_retrain/sub_t1fuse_routeA_lz12sx_retrain.csv` | `inference.task1.check_submission`（格式）；分數只會接近上傳檔 |
 
 ## 重現（下載權重）
 
@@ -115,9 +145,9 @@ bash scripts/reproduce.sh [--from-heads] [--team-chain]
 - 2026-11-27 驗證：從 Hugging Face 下載到全新的空目錄後執行，上傳檔逐位元組相同。
 - `--team-chain` 需要完整的 v13 成果檔（限本隊使用，不在 Hugging Face）。完整說明見 [docs/reproduce.md (a)](docs/reproduce.md#a-下載權重逐位元組重現)。
 
-## 重現（重新訓練）
+## 固定 v13 產物下重新訓練 HSL3
 
-從官方資料完整重新訓練，依相依順序：
+這**不是**從零開始的完整重新訓練：v13 檢索鏈的成果檔（Stage 3 前分數 `S_pre_stage3` 等）在這裡是固定輸入，只重新訓練 HSL3 模型、分類頭、晚期融合與軟性互斥。依相依順序：
 
 ```bash
 bash scripts/retrain.sh                 # S1 S3 S4 S5 S6 S8 S9 S10 S11 S12 S13（可只指定部分步驟，例如 "S8 S9"）
@@ -126,11 +156,25 @@ bash scripts/retrain.sh                 # S1 S3 S4 S5 S6 S8 S9 S10 S11 S12 S13�
 - 每一步都會跳過已存在的輸出，可中斷後續跑。
 - 先決條件：官方資料、KataGo（自動下載）、**本隊私有資料集的讀取權限**（訓練棋局的 HumanSL shard、LZ35）、v13 成果檔，以及幾個沒有任何步驟產生的固定輸入（`val_pools_s31_s32.pkl`、`hd_a19` 系列、`excl_lock.json`，都在 Hugging Face）。
 - 沒有資料集權限時：`TEAM_FEATURES=generate bash scripts/retrain.sh` 讓 S3、S6 從官方資料重新產生 HumanSL shard 與 LZ35（KataGo HumanSL 約 1.1×10⁹ 次評估、推算約 190 L4 小時，另加 35 個 Leela Zero 網路的標注；pool-2 的 `test_base35_joint1610.npz` 要先依 UPSTREAM.md 產生）。步驟、權重來源與驗證見 [docs/reproduce.md b.5](docs/reproduce.md#b5-從官方資料重新產生本隊資料集的特徵不下載)、[external/README.md](external/README.md)。
-- v13 成果檔的上游產生程式（只收最終版用到的路徑）與對照表：[train/team_v13/UPSTREAM.md](train/team_v13/UPSTREAM.md)；這些上游階段**沒有**在本 repo 重跑（[docs/reproduce.md b.6](docs/reproduce.md#b6-v13-成果檔的上游產生程式沒有重跑)）。
 - 計算量：66 個 HSL3 模型，每個在 RTX 5060 Laptop 上約 2–2.5 小時。
 - GPU 訓練不是逐位元組可重現的：重新訓練的結果會接近、但不會等於上傳檔；要比對最終檔請用上一節。
 - smoke test（小子集、1–2 epoch，只驗證每個訓練步驟能跑）：`scripts/smoke_test.sh`。
-- 每一步的指令、資源與環境變數（`THREADS`、`WORKERS`、`CPUSET`、`KEEP_PARTS`、`ANN_ARGS`）見 [docs/reproduce.md (b)](docs/reproduce.md#b-完整重新訓練)。
+- 每一步的指令、資源與環境變數（`THREADS`、`WORKERS`、`CPUSET`、`KEEP_PARTS`、`ANN_ARGS`）見 [docs/reproduce.md (b)](docs/reproduce.md#b-固定-v13-產物下重新訓練-hsl3)。
+
+**缺少的模型與上游資料**（重新訓練因此無法完全還原比賽時的狀態）：
+
+| 缺什麼 | 影響 |
+|---|---|
+| v13 檢索鏈的上游階段 | 產生程式在 `train/team_v13/upstream/`、對照表在 [train/team_v13/UPSTREAM.md](train/team_v13/UPSTREAM.md)，但**沒有**在本 repo 重跑；部分指令標「推定」，`plda_val.npz` 等的產生程式「待查」（[docs/reproduce.md b.6](docs/reproduce.md#b6-v13-成果檔的上游產生程式沒有重跑)） |
+| v13 G2-A S2 的 21 個模型權重、v13 從零重跑需要的 7 個中間檔 | 沒有保留；只剩分數與嵌入，無法從零重跑 v13（[docs/models.md §4](docs/models.md#4-沒有保留的權重對重現的影響)） |
+| v13 成果檔本身 | 限本隊使用，不在 Hugging Face；沒有它就不能跑 S11–S13（逐位元組重現不受影響） |
+| HSL3 `mu1_s12`、`mu2_s12` 的權重 | 比賽時沒有保留；重新訓練會用相同設定重練，結果不會相同（嵌入與分類頭分數在 Hugging Face） |
+| 部分 AdamW 模型的權重 | 47 個 AdamW 模型只保留部分；最終版只用到 19 個 `hd_a19` 的分類頭分數（固定輸入，在 Hugging Face） |
+| 固定輸入 `val_pools_s31_s32.pkl`、`hd_a19` 系列、`excl_lock.json` | 沒有任何步驟產生它們，只能下載 |
+| `ext/lz/test_base35_joint1610.npz`（pool-2 的 LZ35） | 只能下載（限本隊）或依 UPSTREAM.md 的 G4 階段另外產生；`retrain.sh` 不會自動產生 |
+| 測試棋譜 KataGo 標註（S4）的實際指令 | 沒有留存，S4 用腳本預設值 |
+| Leela Zero 權重上的標注與聚合 | 重新產生 LZ35 的程式**沒有**在真實權重上驗證過 |
+| 官方資料 | repo 不附，需向主辦單位取得 |
 
 ## 方法
 
