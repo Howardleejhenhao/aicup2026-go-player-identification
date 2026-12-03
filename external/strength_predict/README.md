@@ -21,7 +21,7 @@
 | `assets/assets.json` | 原清單，**只留官方資料的 sha256**（`assets check` 用） | |
 | `docs/features.md` | 原文件，刪掉本 repo 沒用到的章節 | 標注與 23 個統計量的定義 |
 | `tests/` | 原測試，刪掉沒用到的部分；`test_opponent_cache.py` 是我們加的 | CPU、合成資料 |
-| `third_party/README.md`、`third_party/licenses/GPL-3.0-or-later.txt` | 原文件，未改 | `lz_policy.py` 依 Leela Zero（GPL-3.0-or-later）的網路格式與前向計算重寫 |
+| `third_party/README.md`、`third_party/licenses/GPL-3.0-or-later.txt` | 原文件；`third_party/README.md` 於 2026-12 補充授權說明（見下方改動紀錄），GPL 全文未改 | `lz_policy.py` 依 Leela Zero（GPL-3.0-or-later）的網路格式與前向計算重寫 |
 | `opponent_cache.py` | **我們寫的** | 對手方特徵用：把 `games_meta.parquet` 的 `color` 取反，其餘不變 |
 | `regenerate.sh` | **我們寫的** | 依序執行全部步驟，輸出到 `ext/lz/` |
 | `SHA256SUMS_original.txt` | | 複製進來的原檔（改動前）的 sha256 |
@@ -116,7 +116,8 @@ cp $W/cache/games_meta.parquet $W/features/v2_f35.parquet $W/features/v2_f35_opp
 | `tests/test_pipeline.py` | 只留 prep → base 標注（含續跑、設定不同時拒絕續跑）→ f35 聚合 → 權重缺少／損壞、`assets check`、`prep` 找不到檔的錯誤路徑；刪掉 extra／m45、SE、訓練／評估／預測的部分與因此不用的 import；docstring 加註 |
 | `tests/test_features.py` | 刪掉 `test_se_features_rules` 與 `se_features` 的 import；docstring 加註 |
 | `tests/synthetic.py` | 刪掉 SE 替身（`_SEStub`、`write_se_stub`）與 `torch` import；docstring 加註 |
-| 其他 `strength_predict/*.py`、`third_party/*` | 未改（逐位元組相同） |
+| `third_party/README.md` | 2026-12 改寫成三節：GPL 衍生程式（`lz_policy.py`）／外部權重與資料（各自授權、LZ 權重授權未核驗、KataGo Human SL 網路授權）／本 repo 授權待權利人決定；原檔 sha256 仍以 `SHA256SUMS_original.txt` 為準 |
+| 其他 `strength_predict/*.py`、`third_party/licenses/*` | 未改（逐位元組相同） |
 | `opponent_cache.py`、`regenerate.sh`、`tests/test_opponent_cache.py`、本 README | 我們新寫的 |
 
 - 原檔的 docstring 與註解沒有個人資訊，所以沒有改。
